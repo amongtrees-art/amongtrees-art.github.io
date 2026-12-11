@@ -34,13 +34,23 @@ nav a{color:var(--muted);padding:4px 0;border-bottom:1px solid transparent;trans
 nav a:hover{color:var(--ink)}
 nav a[aria-current="page"]{color:var(--ink);border-color:var(--ink)}
 h1{font-weight:300;font-size:30px;line-height:1.3;margin:0 0 10px}
-.intro{color:var(--muted);max-width:520px;margin:0 0 44px;font-size:15.5px}
+.intro{color:var(--muted);max-width:520px;margin:0 0 44px;font-size:15.5px;white-space:pre-line}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:40px 30px}
 .item{cursor:pointer}
 .thumb{aspect-ratio:4/5;width:100%;background:var(--sw,#d8d0bd);overflow:hidden;box-shadow:0 1px 0 rgba(60,50,30,.12), 0 8px 18px -12px rgba(60,50,30,.35)}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .item h2{font-size:17px;font-weight:400;margin:14px 0 2px}
 .item p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.6}
+.sq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,150px));gap:38px 30px}
+.sq-item{display:block}
+.sq-item .thumb{aspect-ratio:1/1}
+.sq-item h2{font-size:15px;font-weight:400;margin:10px 0 0;line-height:1.5}
+.sq-item:hover h2{text-decoration:underline;text-underline-offset:3px}
+.crumb{margin:0 0 18px;font-size:14px;color:var(--muted)}
+.crumb a{border-bottom:1px solid var(--line)}
+.detail-photo{display:block;max-width:100%;max-height:78vh;width:auto;height:auto;margin:0 0 22px;box-shadow:0 1px 0 rgba(60,50,30,.12), 0 10px 24px -14px rgba(60,50,30,.4)}
+.detail-photo.sw{width:min(420px,100%);aspect-ratio:1/1;background:var(--sw,#d8d0bd)}
+.detail-note{max-width:560px;margin:0;font-size:15px;color:var(--muted);white-space:pre-line}
 .item .meta{margin:0;color:var(--muted)}
 .home-photo{display:block;width:auto;max-width:100%;height:auto;max-height:calc(100vh - 230px);cursor:pointer;box-shadow:0 1px 0 rgba(60,50,30,.12), 0 10px 24px -14px rgba(60,50,30,.4)}
 .masonry{align-items:start}
@@ -117,8 +127,8 @@ footer{margin-top:90px;font-size:13px;color:var(--muted)}
 const SECTIONS = [
   {id:"home",    name:"Home",              intro:""},
   {id:"about",   name:"About",             intro:""},
-  {id:"studies", name:"Studies in Color",  intro:"색을 관찰하고 실험한 기록."},
-  {id:"self",    name:"Self-Made Colors",  intro:"직접 만든 물감과 색."},
+  {id:"studies", name:"Studies in Color",  intro:"주인공으로서의 색"},
+  {id:"self",    name:"Self-Made Colors",  intro:"자급자족의 재료학.\n직접 만든 자연 기반의 색."},
   {id:"archive", name:"Pigment Archive",   intro:""},
   {id:"use",     name:"Pigment in Use",    intro:"표현 수단으로서의 색"}
 ];
@@ -131,7 +141,7 @@ const ABOUT = {
     "어몽트리 아트는 물감과 종이를 직접 만들며 색을 연구하는 작업입니다.",
     "재료를 모으고, 안료로 만들고, 그림에 쓰는 과정을 이곳에 차곡차곡 기록합니다."
   ],
-  contactHtml:'Instagram <a href="https://instagram.com/among.trees.art" target="_blank" rel="noopener">@among.trees.art</a><br>Email 이메일 주소를 여기에 적어주세요'
+  contactHtml:'Instagram <a href="https://instagram.com/among.trees.art" target="_blank" rel="noopener">@among.trees.art</a><br>Email <a href="mailto:amongtrees0@gmail.com">amongtrees0@gmail.com</a><br>YouTube <a href="https://www.youtube.com/@AmongTreesArt" target="_blank" rel="noopener">@AmongTreesArt</a>'
 };
 
 /* Pigment Archive 첫 화면의 노트 소개 (사진 + 글) */
@@ -150,10 +160,15 @@ const ARCHIVE_NOTE = {
 
 /* Pigment Archive의 cat:"archive" 항목은 노트의 '페이지'로 작게 나열돼요 */
 const ITEMS = [
-  {cat:"studies", title:"샘플 · 초록의 단계", note:"샘플 항목이에요. 지우고 내 작업으로 바꿔주세요.", img:"", color:"#8a9a6e"},
-  {cat:"studies", title:"샘플 · 빛 아래 변하는 색", note:"사진 파일을 올리고 img에 파일 이름을 적으면 사진이 나와요.", img:"", color:"#b9a27a"},
-  {cat:"self",    title:"샘플 · 밤나무 껍질 물감", note:"재료, 바인더, 만든 날짜를 짧게 적어보세요.", img:"", color:"#6b4f3a"},
-  {cat:"self",    title:"샘플 · 쑥 물감", note:"", img:"", color:"#7d8b5a"},
+  {cat:"studies", title:"샘플", note:"", img:"", color:"#8a9a6e"},
+  {cat:"studies", title:"샘플", note:"", img:"", color:"#b9a27a"},
+  {cat:"self", slug:"self-jichi", title:"지치", note:"", img:"", color:"#7a3b57"},
+  {cat:"self", slug:"self-umyeon-soil", title:"우면산 흙", note:"", img:"", color:"#8a4a30"},
+  {cat:"self", slug:"self-turmeric", title:"강황", note:"", img:"", color:"#d9a21b"},
+  {cat:"self", slug:"self-beet", title:"비트", note:"", img:"", color:"#8c1f45"},
+  {cat:"self", slug:"self-kkujippong", title:"꾸지뽕", note:"", img:"", color:"#b98a3e"},
+  {cat:"self", slug:"self-red-jasper", title:"레드재스퍼", note:"", img:"", color:"#8e3a2f"},
+  {cat:"self", slug:"self-coffee-grounds", title:"커피박", note:"", img:"", color:"#4a3326"},
   {cat:"archive", title:"엉겁의 존재", meta:["Pigment Red 102", "I  ◩  granulation", "천연무기안료"],
    note:"적철석을 주성분으로 하는 천연 산화철 안료.\n이탈리아 베네토 지역의 적토를 건조, 정제 후 분쇄.\n선사시대부터 사용된 인류 최초의 안료 중 하나.\n초기 르네상스 피렌체의 벽화에서 인물의 피부색 ‘cinabrese’를 만드는 데 사용됨.",
    img:"PR102_venetian red.jpg", color:"#a8483a"},
@@ -289,13 +304,25 @@ function showPop(it, el){
 }
 function hidePop(){ pop.classList.remove("on"); }
 
+function renderDetail(it){
+  document.title = it.title + " – among.trees.art";
+  const photo = it.img
+    ? `<img class="detail-photo" src="${encodeURI(it.img)}" alt="${esc(it.title)}">`
+    : `<div class="detail-photo sw" style="--sw:${esc(it.color||'#d8d0bd')}"></div>`;
+  $("#main").innerHTML = `<p class="crumb"><a href="#${esc(it.cat)}">${esc((SECTIONS.find(x => x.id === it.cat)||{}).name||"")}</a></p>` +
+    `<h1>${esc(it.title)}</h1>` + photo + metaHtml(it) + (it.note ? `<p class="detail-note">${esc(it.note)}</p>` : "");
+  window.scrollTo(0,0);
+}
+
 function render(){
   const id = (location.hash || "#home").slice(1);
-  const sec = SECTIONS.find(s => s.id === id) || SECTIONS[0];
+  const detail = ITEMS.find(i => i.slug === id);
+  const sec = detail ? SECTIONS.find(s => s.id === detail.cat) : (SECTIONS.find(s => s.id === id) || SECTIONS[0]);
   $("#nav").innerHTML = SECTIONS.filter(s => s.id !== "home").map(s =>
     `<a href="#${s.id}"${s.id===sec.id?' aria-current="page"':''}>${esc(s.name)}</a>`).join("");
   document.title = (sec.id==="about" || sec.id==="home" ? "" : sec.name + " – ") + "among.trees.art";
 
+  if(detail){ renderDetail(detail); return; }
   if(sec.id === "about"){
     $("#main").innerHTML = `<div class="about"><h1>About</h1>` +
       ABOUT.text.map(t => `<p>${esc(t)}</p>`).join("") +
@@ -326,6 +353,12 @@ function render(){
       el.addEventListener("click", () => { hidePop(); openLb(it); });
       el.addEventListener("keydown", e => { if(e.key === "Enter") { hidePop(); openLb(it); } });
     });
+    window.scrollTo(0,0);
+    return;
+  }
+  if(sec.id === "self"){
+    $("#main").innerHTML = `<h1>${esc(sec.name)}</h1><p class="intro">${esc(sec.intro)}</p><div class="sq-grid">` +
+      list.map(it => `<a class="sq-item" href="#${esc(it.slug)}">${swatch(it)}<h2>${esc(it.title)}</h2></a>`).join("") + `</div>`;
     window.scrollTo(0,0);
     return;
   }
